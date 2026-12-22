@@ -7,9 +7,8 @@ ARG PARENT_VERSION
 LABEL uk.gov.defra.ffc.parent-image=defradigital/node-development:${PARENT_VERSION}
 
 ARG PORT
-ARG PORT_DEBUG
 ENV PORT ${PORT}
-EXPOSE ${PORT} ${PORT_DEBUG}
+EXPOSE ${PORT}
 
 COPY --chown=node:node package*.json ./
 RUN npm ci
