@@ -5,6 +5,10 @@ services:
       target: production
     image: ffc-pay-file-publisher
     container_name: ffc-pay-file-publisher
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     environment:
       APPINSIGHTS_CLOUDROLE: ffc-pay-file-publisher-local
       MESSAGE_QUEUE_HOST: ${MESSAGE_QUEUE_HOST}
@@ -25,5 +29,7 @@ services:
   ffc-pay-dax-azurite:
     image: mcr.microsoft.com/azure-storage/azurite:3.35.0
     command: "azurite-blob --skipApiVersionCheck --blobHost 0.0.0.0"
+    security_opt:
+      - no-new-privileges:true
     labels:
       com.docker.compose.pay.role: ffc-pay-dax-azurite

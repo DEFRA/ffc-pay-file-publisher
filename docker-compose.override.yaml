@@ -8,10 +8,10 @@ services:
     image: ffc-pay-file-publisher-development
     container_name: ffc-pay-file-publisher-development
     ports:
-      - "9261:9229"
+      - "127.0.0.1:3004:3004"
     volumes:
       - ./app:/home/node/app
-      - ./package.json:/home/node/package.json
+      - ./package.json:/home/node/package.json:ro
     environment:
       AZURE_STORAGE_CONNECTION_STRING: DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://ffc-pay-dax-azurite:10000/devstoreaccount1;
     depends_on:
@@ -21,7 +21,7 @@ services:
     volumes:
       - azurite_data:/data
     ports:
-      - "10061:10000"
+      - "127.0.0.1:10061:10000"
 
 volumes:
   azurite_data:
